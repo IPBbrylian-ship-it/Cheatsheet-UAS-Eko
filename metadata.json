@@ -1,0 +1,6 @@
+{
+  "name": "Smart Cheatsheet — SMS UAS Ekonomi",
+  "description": "Smart Cheatsheet Interaktif Ekonomi Bab 8–14. Disusun oleh Brylian Bagus — PJ Mata Kuliah Ekonomi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Cheatsheet — SMS (Sekedar Mengingat Sebelum) UAS</title>
+  <meta name="description" content="Smart Cheatsheet Interaktif Ekonomi Bab 8–14. Disusun oleh Brylian Bagus — PJ Mata Kuliah Ekonomi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#09111E',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            gold: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .formula-box {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    /* Active Recall Blur Mechanism */
+    .recall-target {
+      position: relative;
+      transition: filter 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body.recall-active .recall-target:not(.revealed) .recall-content {
+      filter: blur(7px);
+      user-select: none;
+      pointer-events: none;
+    }
+    body.recall-active .recall-target:not(.revealed) {
+      cursor: pointer;
+    }
+    body.recall-active .recall-target.revealed {
+      cursor: pointer;
+    }
+    .recall-hint {
+      display: none;
+    }
+    body.recall-active .recall-target:not(.revealed) .recall-hint {
+      display: flex;
+    }
+    .recall-revealed-hint {
+      display: none;
+    }
+    body.recall-active .recall-target.revealed .recall-revealed-hint {
+      display: inline-flex;
+    }
+    /* Custom scrollbar for horizontal tabs */
+    .tabs-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .tabs-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .tabs-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    /* Search highlight */
+    mark.search-hl {
+      background-color: #FEF3C7;
+      color: #92400E;
+      padding: 0 2px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+    /* Print Styles for Clean A4 Output */
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 10.5pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-header {
+        border-bottom: 2px solid #0F172A !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        padding: 0 0 10px 0 !important;
+        margin-bottom: 14px !important;
+      }
+      .print-header h1,
+      .print-header p {
+        color: #0F172A !important;
+      }
+      .recall-content {
+        filter: none !important;
+        user-select: auto !important;
+      }
+      .recall-hint,
+      .recall-revealed-hint {
+        display: none !important;
+      }
+      .card-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        margin-bottom: 10px !important;
+      }
+      .master-table-wrap {
+        overflow: visible !important;
+      }
+      table {
+        font-size: 9pt !important;
+      }
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-100 selection:text-slate-900">
+
+  <!-- Academic Masthead -->
+  <header class="print-header bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+        <div class="max-w-3xl">
+          <div class="text-xs font-medium tracking-wide text-amber-400 mb-1.5">
+            MK. Ekonomi (EKO210T) · Bab 8–14 · Materi Persiapan UAS
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight" style="text-wrap: balance;">
+            Smart Cheatsheet — SMS (Sekedar Mengingat Sebelum) UAS
+          </h1>
+          <p class="mt-1.5 text-sm sm:text-base text-slate-300 font-medium">
+            Disusun oleh Brylian Bagus — PJ Mata Kuliah Ekonomi
+          </p>
+        </div>
+
+        <!-- Primary Action Controls -->
+        <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            id="recallToggleBtn"
+            type="button"
+            onclick="toggleRecallMode()"
+            aria-pressed="false"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border border-slate-700 bg-slate-800 text-slate-100 hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 transition-colors whitespace-nowrap shrink-0 min-h-[42px]"
+          >
+            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span id="recallBtnLabel">Mode Hafalan: OFF</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 transition-colors whitespace-nowrap shrink-0 min-h-[42px]"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Cetak / Simpan PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation & Live Search Toolbar -->
+  <div class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-3">
+      <!-- Live Search Bar + Recall Helper -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="relative flex-1">
+          <label for="searchInput" class="sr-only">Cari konsep, rumus, atau istilah ekonomi</label>
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Cari cepat di seluruh bab (mis. deflator, IHK, TPT, stagflasi, HPP, multiplier, BI-Rate)..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-10 pr-20 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all min-h-[40px]"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-200/70 hover:bg-slate-200 rounded-md transition-colors whitespace-nowrap"
+          >
+            Hapus
+          </button>
+        </div>
+
+        <div id="recallBannerStatus" class="hidden text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 shrink-0">
+          Mode Hafalan aktif — klik kotak buram untuk mengintip jawaban
+        </div>
+      </div>
+
+      <!-- Chapter Tab Navigation -->
+      <nav aria-label="Navigasi Bab" class="tabs-scroll flex items-center gap-1.5 overflow-x-auto pb-0.5" id="tabBar">
+        <!-- Populated by JS -->
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content Stage -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Active View Container -->
+    <div id="appContent"></div>
+  </main>
+
+  <!-- Quiet Footer -->
+  <footer class="no-print border-t border-slate-200 bg-white mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Smart Cheatsheet — SMS (Sekedar Mengingat Sebelum) UAS · Sumber: Modul PDF Bab 8–14 (EKO210T)</span>
+      <span>Disusun oleh Brylian Bagus — PJ Mata Kuliah Ekonomi</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA MATERI LENGKAP 100% BERSUMBER DARI 7 DOKUMEN PDF (BAB 8 - BAB 14)
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 'bab8',
+        tabLabel: 'Bab 8',
+        number: 'Bab 8',
+        title: 'Pertumbuhan Ekonomi',
+        subtitle: 'Kinerja Perekonomian Nasional · PDB Riil vs Nominal · Deflator · Tiga Pendekatan GDP',
+        konsep: [
+          '<strong>Pertumbuhan ekonomi</strong> adalah berkembangnya kegiatan ekonomi sehingga barang dan jasa yang diproduksi bertambah dan pendapatan nasional naik; diukur dari kenaikan <strong>PDB riil (GDP riil)</strong>.',
+          '<strong>Kurva Kemungkinan Produksi (KKP / PPF):</strong> Pergerakan dari dalam kurva menuju garis batas (A → B) adalah <strong>pemulihan</strong>, sedangkan pergeseran kurva keluar (B → C) adalah <strong>pertumbuhan sebenarnya</strong> akibat tambahan modal, tenaga kerja, dan kemajuan teknologi.',
+          '<strong>Konvergensi (<em>catch-up effect</em>):</strong> Negara berkembang tumbuh lebih cepat daripada negara maju (proyeksi IMF 2026: berkembang 3,7% vs maju 2,1%; Indonesia 2025 tumbuh 5,11%, TW II-2026 5,29% y-on-y) karena: (1) meniru teknologi yang ada lebih murah daripada mencipta baru, (2) stok modal masih sedikit (<em>diminishing returns</em>), (3) penduduk usia muda menambah angkatan kerja, (4) basis PDB awal rendah.',
+          '<strong>GDP vs GNP:</strong> <strong>GDP (PDB)</strong> berbasis <strong>wilayah</strong> (diproduksi di dalam wilayah negara, contoh: pabrik milik Jepang di Karawang → GDP Indonesia). <strong>GNP (PNB)</strong> berbasis <strong>kepemilikan warga negara</strong> (contoh: gaji pekerja migran Indonesia di Malaysia → GNP Indonesia).',
+          '<strong>GDP Nominal vs GDP Riil:</strong> <strong>GDP nominal (PDB ADHB)</strong> memakai harga berlaku (berubah karena output & harga; mengukur ukuran & struktur ekonomi). <strong>GDP riil (PDB ADHK, tahun dasar BPS = 2010)</strong> memakai harga tahun dasar/konstan (hanya berubah jika jumlah output berubah; mengukur pertumbuhan ekonomi).',
+          '<strong>Deflator PDB:</strong> Ukuran tingkat harga umum dari perbandingan GDP nominal dan GDP riil (pada tahun dasar, deflator = 100).',
+          '<strong>GDP Potensial vs Aktual:</strong> <strong>Potensial</strong> adalah output saat kerja penuh (<em>full employment</em>); <strong>aktual</strong> adalah output yang benar-benar dihasilkan.',
+          '<strong>Tiga Pendekatan Menghitung GDP</strong> (secara teori menghasilkan angka sama): (1) <strong>Produksi (nilai tambah)</strong> untuk mencegah <em>double counting</em> atas <strong>produk antara</strong>; (2) <strong>Pengeluaran</strong> (<em>identitas pos pendapatan nasional</em>) menjumlahkan konsumsi RT (C, tidak termasuk barang modal RT), investasi (I: PMTB mesin/bangunan + perubahan inventori), belanja pemerintah (G: pusat & daerah), dan ekspor neto (NX); (3) <strong>Pendapatan</strong> menjumlahkan balas jasa faktor produksi: upah/gaji (W), sewa (R), bunga (I), dan laba (P = dividen + laba ditahan).',
+          '<strong>Yang Tidak Tercatat dalam GDP:</strong> (1) Kegiatan ilegal (narkoba, judi), (2) tidak dilaporkan (tukang dibayar tunai tanpa tercatat), (3) tidak dipasarkan (memasak di rumah, sayur kebun sendiri), (4) kesejahteraan non-output (kualitas udara, kebersihan lingkungan, waktu luang). Jadi <strong>GDP ≠ kesejahteraan</strong> (perlu IPM, tingkat kemiskinan).'
+        ],
+        rumus: [
+          {
+            label: 'Laju Pertumbuhan Ekonomi (%)',
+            eq: 'Pertumbuhan (%) = (PDB riil_t − PDB riil_{t−1}) ÷ PDB riil_{t−1} × 100%',
+            desc: 'Satuan: persen (%). Pembanding (t−1): y-on-y (vs triwulan sama tahun lalu), q-to-q (vs triwulan sebelumnya), c-to-c (kumulatif vs periode sama tahun lalu).'
+          },
+          {
+            label: 'GDP Nominal & GDP Riil',
+            eq: 'GDP nominal = Σ (harga tahun berjalan × jumlah tahun berjalan)\nGDP riil    = Σ (harga tahun dasar × jumlah tahun berjalan)',
+            desc: 'Satuan: mata uang (Rp atau US$). Pada tahun dasar, GDP nominal = GDP riil.'
+          },
+          {
+            label: 'Deflator PDB & Inflasi Deflator',
+            eq: 'Deflator PDB = (GDP nominal ÷ GDP riil) × 100\nInflasi deflator (%) = (Deflator_t − Deflator_{t−1}) ÷ Deflator_{t−1} × 100%',
+            desc: 'Pada tahun dasar, Deflator PDB = 100. Cara cepat cari GDP riil: GDP riil = (GDP nominal ÷ Deflator) × 100.'
+          },
+          {
+            label: 'GDP per Kapita & GDP Gap',
+            eq: 'PDB per kapita = PDB ÷ Jumlah penduduk\nGDP gap = GDP potensial − GDP aktual',
+            desc: 'PDB per kapita (mis. RI 2025 US$5.083 ≈ Rp83,7 juta/tahun) mengukur rata-rata output per orang. GDP gap positif (+) bila aktual < potensial.'
+          },
+          {
+            label: 'Tiga Pendekatan GDP',
+            eq: '1) Nilai tambah = Nilai output − Nilai input antara\n2) Pengeluaran: Y = C + I + G + NX  (NX = Ekspor − Impor)\n3) Pendapatan : GDP = W + R + I + P  (P = Dividen + Laba ditahan)',
+            desc: 'W = upah/gaji, R = sewa (rent), I = bunga (interest), P = laba (profit).'
+          }
+        ],
+        logika: [
+          '<strong>Jika GDP nominal naik sama persis dengan kenaikan deflator/harga</strong> (mis. sama-sama +8%) → <strong>GDP riil relatif tidak berubah</strong> (1,08 ÷ 1,08 = 1), karena seluruh kenaikan berasal dari kenaikan harga, bukan output.',
+          '<strong>Jika GDP gap positif (+)</strong> (GDP aktual &lt; GDP potensial) → kapasitas produksi belum terpakai penuh → <strong>ekonomi lesu dan pengangguran tinggi</strong>.',
+          '<strong>Jika GDP gap negatif (−)</strong> (GDP aktual &gt; GDP potensial) → ekonomi melampaui kapasitas penuh → <strong>ekonomi "overheating" dan rawan inflasi</strong>.',
+          '<strong>Jika nilai tukar Rupiah melemah terhadap US$</strong> → nilai PDB per kapita RI bila diukur dalam <strong>US$ turun</strong> meskipun output domestik tidak turun.',
+          '<strong>Jika impor tumbuh lebih cepat daripada ekspor</strong> → <strong>ekspor neto (NX) bernilai negatif</strong> (seperti TW II-2026: −0,78 poin) sehingga menjadi penahan laju pertumbuhan PDB.',
+          '<strong>Jika modal, tenaga kerja, dan teknologi bertambah</strong> → <strong>kurva KKP (PPF) bergeser keluar</strong> sehingga kapasitas produksi nasional meningkat.'
+        ],
+        kecoh: [
+          '<strong>y-on-y vs q-to-q:</strong> Pertumbuhan q-to-q bisa negatif karena efek musiman (contoh: TW I-2026 sebesar −0,77% q-to-q), namun secara y-on-y justru positif (+5,61%). Jangan terkecoh menyimpulkan resesi hanya dari satu angka q-to-q.',
+          '<strong>Pemulihan vs Pertumbuhan di KKP:</strong> Titik dari dalam kurva menuju garis kurva adalah pemulihan, bukan pertumbuhan kapasitas baru (pergeseran kurva keluar).',
+          '<strong>GDP vs GNP:</strong> Pabrik milik Jepang di Karawang tetap masuk <strong>GDP Indonesia</strong> (wilayah), sedangkan gaji TKI di Malaysia masuk <strong>GNP Indonesia</strong> (warga negara).',
+          '<strong>Double Counting & Transaksi Non-GDP:</strong> Menjumlahkan semua nilai output dari petani + pabrik + toko ritel adalah salah (double counting). Membeli motor bekas dari tetangga dan ibu memasak makan malam keluarga <strong>tidak masuk GDP</strong>.',
+          '<strong>GDP per Kapita ≠ Pemerataan:</strong> PDB per kapita yang menembus US$5.000 bukan berarti pendapatan sudah merata, karena ia hanya nilai rata-rata dan tidak menunjukkan distribusi.',
+          '<strong>Tanda GDP Gap Terbalik:</strong> Rumus di buku ini adalah <em>Potensial − Aktual</em>. Jadi <strong>gap positif (+) = ekonomi lesu</strong>, sedangkan <strong>gap negatif (−) = overheating</strong>!'
+        ]
+      },
+      {
+        id: 'bab9',
+        tabLabel: 'Bab 9',
+        number: 'Bab 9',
+        title: 'Inflasi',
+        subtitle: 'IHK · Disagregasi Inflasi · Bias IHK vs Deflator PDB · Nilai & Suku Bunga Riil',
+        konsep: [
+          '<strong>Inflasi:</strong> Kenaikan harga barang dan jasa secara <strong>umum</strong> dan <strong>terus-menerus</strong> dalam jangka waktu tertentu (BPS &amp; Bank Indonesia). Sasaran inflasi BI 2026 adalah <strong>2,5 ± 1%</strong> (1,5%–3,5%).',
+          '<strong>Inflasi vs Deflasi vs Disinflasi:</strong> <strong>Inflasi</strong> = IHK naik; <strong>Deflasi</strong> = IHK turun (mis. Juli 2026: −0,14% m-to-m); <strong>Disinflasi</strong> = inflasi <strong>masih positif, tetapi melambat</strong>.',
+          '<strong>Dampak Inflasi Tinggi:</strong> (1) Rumah tangga: pendapatan riil turun &amp; biaya hidup naik; (2) Perusahaan: biaya produksi naik → harga output naik; (3) Penabung: nilai riil tabungan tergerus; (4) Peminjam bunga <em>floating</em>: nilai cicilan meningkat.',
+          '<strong>5 Tahap Menghitung Inflasi &amp; Paket IHK:</strong> (1) Tetapkan paket komoditas (Survei Biaya Hidup/SBH 2022), (2) Kumpulkan harga di 150 kab/kota (38 provinsi), (3) Hitung nilai paket, (4) Tentukan tahun dasar (<strong>2022 = 100</strong>, berlaku sejak Jan 2024), (5) Hitung % perubahan IHK. Paket IHK memuat <strong>847 komoditas</strong> (bobot Makanan 38,04%, Nonmakanan 61,96%).',
+          '<strong>Disagregasi Inflasi Indonesia:</strong> (1) <strong>Inflasi Inti (<em>core</em>):</strong> persisten, dipengaruhi fundamental (permintaan–penawaran, kurs, harga komoditas global, ekspektasi), contoh: emas perhiasan, biaya pendidikan. (2) <strong>Komponen Bergejolak (<em>volatile food</em>):</strong> kejutan sektor pangan (cuaca/gagal panen, distribusi, hari raya), contoh: cabai, beras, ayam ras, telur. (3) <strong>Komponen Diatur Pemerintah (<em>administered prices</em>):</strong> kebijakan harga pemerintah, contoh: BBM, listrik, tarif angkutan.',
+          '<strong>3 Keterbatasan (Bias) IHK</strong> yang membuat IHK cenderung <strong>melebihkan nilai inflasi sebenarnya</strong>: (1) <em>Substitution bias</em> (konsumen pindah ke barang substitusi lebih murah, IHK tetap pakai bobot lama), (2) <em>Komoditas baru</em> (barang baru lebih hemat belum masuk paket karena SBH hanya beberapa tahun sekali), (3) <em>Perubahan kualitas</em> (kenaikan harga karena peningkatan kualitas terbaca sebagai inflasi).',
+          '<strong>IHK vs Deflator PDB:</strong> <strong>IHK</strong> mencakup paket konsumsi RT, <strong>memasukkan</strong> barang konsumsi impor, <strong>tidak</strong> memasukkan barang modal domestik, dan berbobot <strong>tetap</strong>. <strong>Deflator PDB</strong> mencakup seluruh barang/jasa akhir domestik, <strong>tidak</strong> memasukkan barang impor, <strong>memasukkan</strong> barang modal domestik, dan berbobot <strong>berubah</strong> sesuai produksi.',
+          '<strong>Indeksasi terhadap Inflasi (<em>indexed for inflation</em>):</strong> Koreksi otomatis nilai uang oleh hukum/kontrak mengikuti IHK, contoh: <strong>COLA</strong> (<em>Cost of Living Allowance</em> serikat pekerja AS), <strong>Social Security</strong> (pensiun AS), dan formula <strong>Upah Minimum Indonesia</strong>.'
+        ],
+        rumus: [
+          {
+            label: 'Nilai Paket & Indeks Harga Konsumen (IHK)',
+            eq: 'Nilai paket = Σ (harga × kuantitas paket)\nIHK_t = (Nilai paket tahun t ÷ Nilai paket tahun dasar) × 100',
+            desc: 'Tahun dasar BPS saat ini: 2022 = 100 (IHK pada tahun dasar bernilai 100).'
+          },
+          {
+            label: 'Tingkat Inflasi (%)',
+            eq: 'Inflasi (%) = (IHK_t − IHK_{t−1}) ÷ IHK_{t−1} × 100%',
+            desc: 'Pembanding (t−1): m-to-m (vs bulan lalu), y-to-d (vs Desember tahun lalu), y-on-y (vs bulan sama tahun lalu).'
+          },
+          {
+            label: 'Disagregasi Inflasi IHK',
+            eq: 'Inflasi IHK = Inflasi Inti + Non-inti (Bergejolak + Diatur pemerintah)',
+            desc: 'Memisahkan tekanan fundamental (inti) dari kejutan pangan dan kebijakan harga pemerintah.'
+          },
+          {
+            label: 'Membandingkan Nilai Uang Antar Waktu (Nilai Riil)',
+            eq: 'Nilai uang hari ini = Nilai tahun T × (IHK hari ini ÷ IHK tahun T)',
+            desc: 'Mengonversi nilai nominal masa lalu ke daya beli harga hari ini agar bisa dibandingkan (contoh: UMP 2025 ke harga 2026).'
+          },
+          {
+            label: 'Aproksimasi Nilai Riil & Suku Bunga Riil',
+            eq: 'Pertumbuhan riil ≈ Pertumbuhan nominal − Inflasi\nBunga riil ≈ Bunga nominal − Inflasi',
+            desc: 'Satuan: persen (%). Bunga nominal = pertambahan rupiah; bunga riil = pertambahan daya beli (contoh: BI-Rate 5,75% − inflasi 3,28% = bunga riil ≈ 2,47%).'
+          }
+        ],
+        logika: [
+          '<strong>Jika bunga nominal lebih kecil dari inflasi</strong> (mis. deposito 3% saat inflasi 3,28%) → <strong>bunga riil negatif (−0,28%)</strong> → saldo rupiah bertambah, tetapi <strong>daya beli riil turun</strong>.',
+          '<strong>Jika harga 1 barang naik tajam, konsumen beralih ke substitusi lebih murah, sementara bobot IHK tetap</strong> → IHK mencatat kenaikan biaya hidup <strong>terlalu tinggi</strong> (<em>substitution bias</em>).',
+          '<strong>Jika barang/jasa baru lebih murah muncul</strong> (mis. ojek online Rp15rb vs pangkalan Rp25rb) dan belum tercatat IHK → bertambahnya daya beli tidak terekam → IHK <strong>melebihkan inflasi</strong>.',
+          '<strong>Jika kualitas barang naik disertai harga naik</strong> (mis. kamera/memori ponsel meningkat) → IHK membaca peningkatan kualitas tersebut sebagai inflasi.',
+          '<strong>Jika gaji nominal naik lebih tinggi daripada inflasi</strong> (mis. gaji naik 7%, inflasi 3,28%) → daya beli pekerja tetap naik sekitar <strong>+3,72%</strong>.'
+        ],
+        kecoh: [
+          '<strong>Deflasi m-to-m ≠ Lebih Murah dari Tahun Lalu:</strong> Deflasi Juli 2026 sebesar −0,14% (m-to-m) berarti harga Juli 2026 lebih murah daripada <strong>Juni 2026</strong>, BUKAN Juli 2025 (pada Juli 2026 inflasi y-on-y justru masih +2,88%).',
+          '<strong>Deflasi vs Disinflasi:</strong> Disinflasi bukan penurunan harga; inflasi tetap positif (harga masih naik), hanya lajunya yang melambat.',
+          '<strong>Mobil Impor & Mesin Pabrik (IHK vs Deflator PDB):</strong> Harga mobil impor yang dibeli rumah tangga <strong>MASUK IHK</strong> dan <strong>TIDAK masuk Deflator PDB</strong>. Sebaliknya, mesin industri produksi domestik masuk Deflator PDB, bukan IHK.',
+          '<strong>Menghitung Inflasi Tanpa Tahun Dasar:</strong> Jika IHK Desember 2024 (106,80) dan Desember 2025 (109,92) sudah diketahui, tingkat inflasi 2025 bisa langsung dihitung tanpa perlu mengetahui angka tahun dasarnya.',
+          '<strong>Arah Bias IHK:</strong> Ketiga kelemahan IHK membuat IHK selalu cenderung <strong>melebihkan (overstate)</strong> inflasi sebenarnya, bukan merendahkan.'
+        ]
+      },
+      {
+        id: 'bab10',
+        tabLabel: 'Bab 10',
+        number: 'Bab 10',
+        title: 'Pengangguran',
+        subtitle: 'Pasar Tenaga Kerja · TPT & TPAK · Jenis Pengangguran · Penyebab Upah di Atas Keseimbangan',
+        konsep: [
+          '<strong>Pasar Tenaga Kerja (<em>labor market</em>):</strong> Tempat bertemunya <strong>Supply TK (S<sub>L</sub>)</strong> yaitu <strong>rumah tangga</strong> (menawarkan TK) dan <strong>Demand TK (D<sub>L</sub>)</strong> yaitu <strong>perusahaan</strong> (membutuhkan TK). Keseimbangan tercapai saat D<sub>L</sub> = S<sub>L</sub> pada upah keseimbangan (W<sub>e</sub>). Pengangguran terjadi saat <strong>D<sub>L</sub> &lt; S<sub>L</sub></strong>.',
+          '<strong>Konsep Angkatan Kerja (BPS–ILO):</strong> <strong>Penduduk usia kerja</strong> = 15 tahun ke atas (di AS/BLS: 16+). <strong>Angkatan kerja (AK)</strong> = bekerja + penganggur. <strong>Bukan angkatan kerja</strong> = sekolah, mengurus rumah tangga, atau kegiatan pribadi lainnya. Data Sakernas RI dirilis triwulanan (Feb, Mei, Agu, Nov).',
+          '<strong>Definisi Bekerja (Kunci BPS):</strong> Melakukan kegiatan ekonomi untuk memperoleh pendapatan paling sedikit <strong>1 jam berturut-turut selama seminggu terakhir</strong> (termasuk pekerja keluarga tak dibayar). Dibagi menjadi: <strong>Penuh waktu</strong> (≥ 35 jam/minggu), <strong>Paruh waktu</strong> (&lt; 35 jam, tidak cari kerja lain), dan <strong>Setengah pengangguran</strong> (&lt; 35 jam, masih mencari/bersedia menerima kerja lain).',
+          '<strong>4 Kategori Penganggur Terbuka (BPS):</strong> Penduduk usia kerja yang <strong>tidak bekerja</strong> dan: (a) mencari pekerjaan, (b) mempersiapkan usaha, (c) <strong>putus asa</strong> (merasa tak mungkin mendapat kerja), atau (d) sudah diterima kerja tapi belum mulai. <em>(Catatan: BLS AS tidak menghitung pekerja putus asa sebagai penganggur).</em>',
+          '<strong>Keterbatasan U-Rate (TPT):</strong> (1) Pekerja putus asa (di AS tidak masuk u-rate), (2) Setengah pengangguran (bekerja 1 jam/minggu sudah dihitung bekerja), (3) Kualitas pekerjaan (tidak membedakan formal &amp; informal, mis. 59,30% pekerja informal di RI Mei 2026).',
+          '<strong>Jenis Pengangguran:</strong> <strong>Pengangguran siklis</strong> = penyimpangan dari tingkat alami akibat resesi/fluktuasi bisnis (contoh: PHK pandemi 2020, TPT naik 5,23% → 7,07%). <strong>Pengangguran alami (<em>natural rate</em>)</strong> = selalu ada dalam jangka panjang, terdiri dari <strong>friksional</strong> (jangka pendek: butuh waktu pencocokan keterampilan/preferensi &amp; <strong>pergeseran sektoral</strong>) dan <strong>struktural</strong> (jangka panjang: jumlah pekerjaan &lt; pencari kerja akibat upah di atas keseimbangan atau ketidakcocokan keterampilan, mis. TPT SMK tertinggi 7,68%).',
+          '<strong>3 Penyebab Upah di Atas Keseimbangan (W<sub>1</sub> &gt; W<sub>e</sub>):</strong> (1) <strong>Regulasi upah minimum</strong> (berdampak pada pekerja kurang terampil/berpengalaman); (2) <strong>Serikat pekerja</strong> (negosiasi kolektif menguntungkan <em>insiders</em>, merugikan <em>outsiders</em>; pro: imbangi <em>monopsoni</em> perusahaan besar; kontra: bertindak seperti <em>kartel</em>); (3) <strong>Teori upah efisiensi</strong> (perusahaan <strong>sukarela</strong> membayar di atas keseimbangan demi produktivitas melalui: kesehatan/gizi, menekan <em>turnover</em>, menarik pelamar berkualitas, dan mendorong usaha/<em>effort</em>).',
+          '<strong>Kebijakan Publik:</strong> (1) Layanan penempatan kerja (bursa kerja/job fair), (2) Program pelatihan publik (BLK, Kartu Prakerja), (3) <strong>Asuransi pengangguran / JKP (PP 6/2025: 60% upah selama 6 bulan, iuran 0,36%)</strong>.'
+        ],
+        rumus: [
+          {
+            label: 'Angkatan Kerja & Bukan Angkatan Kerja',
+            eq: 'Angkatan kerja (AK) = Penduduk bekerja + Penganggur\nBukan angkatan kerja = Penduduk usia kerja (15+) − AK',
+            desc: 'Satuan: jumlah orang (juta jiwa).'
+          },
+          {
+            label: 'Tingkat Pengangguran Terbuka (TPT / U-Rate)',
+            eq: 'TPT (%) = (Penganggur ÷ Angkatan kerja) × 100%',
+            desc: 'Persentase angkatan kerja yang menganggur (Mei 2026: 7,22 ÷ 155,41 × 100% = 4,65%).'
+          },
+          {
+            label: 'Tingkat Partisipasi Angkatan Kerja (TPAK)',
+            eq: 'TPAK (%) = (Angkatan kerja ÷ Penduduk usia kerja) × 100%',
+            desc: 'Persentase penduduk 15+ yang aktif di pasar kerja (Agu 2025: 154,00 ÷ 218,17 × 100% = 70,59%).'
+          },
+          {
+            label: 'Jenis & Besaran Pengangguran Struktural',
+            eq: 'Pengangguran aktual = Pengangguran alami (friksional + struktural) + Siklis\nPengangguran struktural (upah kaku) = L^S − L^D  (saat W₁ > Wₑ)',
+            desc: 'L^S = jumlah tenaga kerja yang ditawarkan; L^D = jumlah tenaga kerja yang diminta perusahaan.'
+          },
+          {
+            label: 'Formula Kenaikan UMP 2026 (PP Pengupahan Des 2025)',
+            eq: 'Kenaikan UMP = Inflasi + (Pertumbuhan ekonomi × α)   [α = 0,5 – 0,9]',
+            desc: 'Jika UMP naik tanpa diimbangi kenaikan produktivitas, permintaan tenaga kerja kurang terampil bisa turun.'
+          }
+        ],
+        logika: [
+          '<strong>Jika upah ditetapkan atau bertahan di atas keseimbangan (W<sub>1</sub> &gt; W<sub>e</sub>)</strong> → penawaran TK (L<sup>S</sup>) meningkat sedangkan permintaan TK (L<sup>D</sup>) turun → L<sup>S</sup> &gt; L<sup>D</sup> → <strong>pengangguran struktural meningkat</strong>.',
+          '<strong>Jika serikat pekerja menaikkan upah di sektor berserikat</strong> → pekerjaan di sektor tersebut berkurang → pekerja <em>outsiders</em> pindah ke sektor non-serikat → penawaran TK di sektor non-serikat naik → <strong>upah di sektor non-serikat turun</strong>.',
+          '<strong>Jika pekerja kehilangan kerja lalu putus asa berhenti mencari kerja (kasus AS/BLS)</strong> → keluar dari angkatan kerja → <strong>u-rate (TPT) tampak turun</strong> meski lapangan kerja tidak bertambah.',
+          '<strong>Jika manfaat asuransi pengangguran / JKP diterima pekerja ter-PHK</strong> → waktu mencari kerja lebih panjang (kecocokan kerja membaik), <strong>tetapi</strong> karena manfaat berhenti saat mendapat kerja → insentif mencari kerja menurun → <strong>berpotensi menaikkan pengangguran friksional</strong>.',
+          '<strong>Jika ekonomi mengalami resesi</strong> → permintaan agregat turun → perusahaan kurangi produksi &amp; lakukan PHK → <strong>pengangguran siklis naik</strong>.'
+        ],
+        kecoh: [
+          '<strong>Penyebut TPT vs TPAK:</strong> Pembagi TPT adalah <strong>Angkatan Kerja</strong> (BUKAN penduduk usia kerja!). Pembagi TPAK baru <strong>Penduduk Usia Kerja (15+)</strong>.',
+          '<strong>Setengah Pengangguran ≠ Penganggur Terbuka:</strong> Pekerja ojek daring yang bekerja 20 jam/minggu dan masih mencari kerja tambahan <strong>TIDAK</strong> dihitung penganggur terbuka; ia dihitung <strong>bekerja (setengah pengangguran)</strong> karena sudah bekerja ≥ 1 jam/minggu.',
+          '<strong>Pekerja Putus Asa (BPS vs BLS):</strong> Menurut definisi <strong>BPS Indonesia</strong>, orang yang tidak bekerja dan berhenti mencari kerja karena putus asa <strong>TETAP dihitung sebagai penganggur terbuka</strong> (jadi pernyataan "BPS tidak menghitung pekerja putus asa" adalah <strong>SALAH</strong>). Yang tidak menghitung adalah BLS Amerika Serikat.',
+          '<strong>Pelaku Demand vs Supply di Pasar TK:</strong> Di pasar tenaga kerja, <strong>rumah tangga adalah penawaran (S<sub>L</sub>)</strong> dan <strong>perusahaan adalah permintaan (D<sub>L</sub>)</strong>.',
+          '<strong>Upah Efisiensi vs Upah Minimum/Serikat:</strong> Teori upah efisiensi bersifat <strong>sukarela</strong> dari pihak perusahaan (untuk produktivitas), bukan paksaan regulasi pemerintah atau serikat pekerja.',
+          '<strong>TPT Terendah di ≤SD:</strong> Bukan karena lulusan SD paling mudah dapat kerja formal, melainkan karena banyak terserap di sektor informal.'
+        ]
+      },
+      {
+        id: 'bab11',
+        tabLabel: 'Bab 11',
+        number: 'Bab 11',
+        title: 'Permintaan & Penawaran Agregat',
+        subtitle: 'Siklus Bisnis · Teori Klasik vs AD–AS · Slope & Penggeser AD, SRAS, LRAS · Stagflasi',
+        konsep: [
+          '<strong>Fluktuasi Ekonomi (Siklus Bisnis):</strong> Naik-turunnya PDB riil di sekitar tren jangka panjangnya (Indonesia ±5% per tahun). Fase: <strong>Ekspansi</strong> (PDB tumbuh, pengangguran turun), <strong>Resesi</strong> (pendapatan riil turun, pengangguran naik), <strong>Depresi</strong> (resesi sangat parah &amp; berkepanjangan, mis. RI 1998 PDB −13,13%).',
+          '<strong>3 Fakta Kunci Fluktuasi Ekonomi:</strong> (1) Tidak beraturan &amp; sulit diprediksi (tidak periodik), (2) Sebagian besar variabel makro bergerak bersama (C, I, ekspor-impor turun bersama saat resesi; <strong>investasi paling bergejolak</strong>), (3) Output turun → pengangguran naik.',
+          '<strong>Teori Klasik vs Model AD–AS:</strong> <strong>Teori klasik</strong> menganalisis <strong>jangka panjang</strong> (harga &amp; upah <strong>fleksibel</strong>; berlaku <strong>netralitas uang</strong> di mana variabel nominal tidak memengaruhi PDB riil/pengangguran). <strong>Model AD–AS</strong> menganalisis <strong>jangka pendek</strong> (harga &amp; upah <strong>kaku/<em>sticky</em></strong>; variabel nominal dapat memengaruhi PDB riil &amp; pengangguran).',
+          '<strong>Mengapa Kurva AD Berslope Negatif:</strong> (1) <strong><em>Wealth effect</em></strong> (P↑ → nilai riil uang &amp; tabungan turun → C↓ → Y↓); (2) <strong><em>Interest-rate effect</em></strong> (P↑ → butuh uang lebih banyak → MD↑ → r↑ → kredit mahal → I↓ → Y↓); (3) <strong><em>Exchange-rate effect</em></strong> (P↑ → r↑ → modal asing masuk → Rupiah menguat → barang RI mahal → ekspor turun, impor naik → NX↓ → Y↓).',
+          '<strong>Penggeser Kurva AD:</strong> Semua faktor yang mengubah komponen C, I, G, atau NX <strong>kecuali tingkat harga (P)</strong> (mis. sentimen pasar saham, insentif fiskal, BI-Rate, depresiasi nilai tukar).',
+          '<strong>Kurva Penawaran Agregat (AS):</strong> <strong>SRAS (jangka pendek)</strong> berslope <strong>positif</strong> karena 3 teori: (1) <strong>Upah kaku</strong> (kontrak upah nominal tetap; P↑ → upah riil turun → produksi naik), (2) <strong>Harga kaku</strong> (ada <em>menu cost</em>; harga belum disesuaikan menjadi relatif murah → permintaan &amp; produksi naik), (3) <strong><em>Misperception</em></strong> (produsen mengira harga relatif produknya sendiri naik → Y naik). <strong>LRAS (jangka panjang)</strong> berbentuk <strong>vertikal</strong> di <strong>output potensial (Y<sub>N</sub>)</strong> saat <em>full employment</em>.',
+          '<strong>Penggeser AS:</strong> <strong>Tenaga kerja (L), Modal (K), SDA, dan Teknologi</strong> menggeser <strong>LRAS maupun SRAS</strong>. <strong>Ekspektasi harga (P<sup>E</sup>)</strong> dan <strong>guncangan biaya</strong> (harga minyak, bahan baku impor, gagal panen) <strong>hanya menggeser SRAS</strong>.',
+          '<strong>Stagflasi:</strong> Kondisi kombinasi <strong>stagnasi</strong> (output Y turun) + <strong>inflasi</strong> (tingkat harga P naik) akibat guncangan penawaran negatif (SRAS bergeser ke kiri).'
+        ],
+        rumus: [
+          {
+            label: 'Identitas Permintaan Agregat (AD)',
+            eq: 'Y^d = C + I + G + NX',
+            desc: 'Sumbu vertikal grafik AD–AS = Tingkat harga umum (P: IHK atau deflator PDB); Sumbu horizontal = Output nasional (Y = PDB riil). G diasumsikan ditetapkan pemerintah.'
+          },
+          {
+            label: 'Keseimbangan Jangka Pendek & Jangka Panjang',
+            eq: 'Jangka pendek : AD = SRAS  → menentukan P₁ dan Y₁\nJangka panjang: AD = SRAS = LRAS  → P^E = P dan Y = Y_N',
+            desc: 'Y_N = output potensial (pengangguran pada tingkat alamiah); P^E = ekspektasi tingkat harga.'
+          },
+          {
+            label: '4 Langkah Wajib Menganalisis Fluktuasi',
+            eq: '1) Kejadian (pengaruhi AD atau AS?) → 2) Arah (geser kiri/kanan?)\n3) Jangka pendek (bandingkan P & Y baru) → 4) Jangka panjang (kembali ke Y_N)',
+            desc: 'Prosedur standar menjawab soal esai dan kasus guncangan ekonomi makro.'
+          }
+        ],
+        logika: [
+          '<strong>Jika tingkat harga umum (P) berubah</strong> → terjadi <strong>pergerakan di sepanjang kurva AD</strong> (P naik → Y<sup>d</sup> turun), bukan pergeseran kurva.',
+          '<strong>Jika terjadi guncangan permintaan negatif (mis. pasar saham IHSG anjlok → C &amp; I turun → AD geser ke kiri):</strong> dalam jangka pendek P turun, Y turun (&lt; Y<sub>N</sub>), pengangguran naik; dalam jangka panjang P<sup>E</sup> &amp; upah turun → SRAS geser ke kanan → Y kembali ke Y<sub>N</sub> pada harga lebih rendah.',
+          '<strong>Jika konsumsi pemerintah naik (program MBG) atau pajak turun</strong> → <strong>AD bergeser ke kanan</strong> → dalam jangka pendek P naik dan Y naik.',
+          '<strong>Jika BI-Rate dinaikkan (mis. 4,75% → 5,75%)</strong> → kredit investasi &amp; konsumsi melemah → <strong>AD cenderung bergeser ke kiri</strong>.',
+          '<strong>Jika terjadi guncangan biaya negatif (harga minyak melonjak / gagal panen) → SRAS geser ke kiri:</strong> terjadi <strong>stagflasi</strong> (P naik, Y turun). Pilihan setelahnya: (1) <em>Tanpa kebijakan:</em> pengangguran tinggi menekan upah turun → SRAS kembali ke kanan → kembali ke titik awal (butuh waktu); (2) <em>Kebijakan ekspansif menaikkan AD ke kanan:</em> Y cepat kembali ke Y<sub>N</sub>, <strong>tetapi P permanen lebih tinggi</strong>.',
+          '<strong>Jika AD bergeser ke kanan lebih cepat daripada pertumbuhan LRAS (L, K, SDA, teknologi)</strong> → output jangka panjang tumbuh disertai <strong>inflasi</strong> (P terus naik).'
+        ],
+        kecoh: [
+          '<strong>Pergerakan vs Pergeseran AD:</strong> Kenaikan tingkat harga umum (P) <strong>TIDAK menggeser</strong> kurva AD ke kiri; ia hanya menyebabkan <strong>pergerakan di sepanjang kurva AD</strong>.',
+          '<strong>Penggeser LRAS vs SRAS:</strong> Guncangan biaya (harga minyak naik, gagal panen) dan perubahan ekspektasi harga (P<sup>E</sup>) <strong>hanya menggeser SRAS</strong>, TIDAK menggeser LRAS! Yang menggeser LRAS hanyalah L, K, SDA, dan teknologi.',
+          '<strong>Netralitas Uang Jangka Panjang:</strong> Pernyataan "Dalam jangka panjang, kenaikan jumlah uang beredar meningkatkan PDB riil" adalah <strong>SALAH</strong>. Dalam jangka panjang LRAS vertikal, sehingga kenaikan uang beredar hanya menaikkan tingkat harga (P), bukan PDB riil.',
+          '<strong>Pola Arah P dan Y:</strong> Guncangan <strong>AD</strong> membuat P dan Y bergerak <strong>searah</strong>; guncangan <strong>SRAS</strong> membuat P dan Y bergerak <strong>berlawanan arah</strong> (stagflasi).'
+        ]
+      },
+      {
+        id: 'bab12',
+        tabLabel: 'Bab 12',
+        number: 'Bab 12',
+        title: 'Kebijakan Stabilisasi Harga',
+        subtitle: 'Fluktuasi Pangan · Harga Minimum (HPP/UMP) · Harga Maksimum (HET) · Pasar Gelap',
+        konsep: [
+          '<strong>Stabilisasi Harga:</strong> Tindakan mempertahankan harga barang/jasa pada tingkat tertentu, terutama saat inflasi tinggi atau harga bergejolak. <strong>5 Tujuan:</strong> (1) Inflasi stabil &amp; terjangkau, (2) Menjaga daya beli konsumen (<em>social safety net</em>), (3) Kesejahteraan produsen/petani, (4) Efisiensi distribusi &amp; logistik pangan, (5) Mendorong kapasitas produksi dalam negeri. Efektivitasnya ditentukan oleh <strong>informasi lengkap mengenai fluktuasi harga</strong>.',
+          '<strong>4 Penyebab Fluktuasi Harga:</strong> (1) Fluktuasi produksi (cuaca/El Niño, hama), (2) Guncangan makroekonomi (harga minyak dunia menaikkan harga plastik karung &amp; ongkos), (3) <em>Buffer stock</em> kurang optimal (stok CBP Bulog turun), (4) Lonjakan permintaan musiman (<strong>setiap Ramadan selalu terjadi inflasi</strong>; pandemi: obat).',
+          '<strong>Mengapa Harga Pangan Harus Stabil:</strong> (1) Penduduk miskin &amp; rentan memiliki porsi pengeluaran pangan besar sehingga kenaikan harga langsung menekan pendapatan riil; (2) Banyak petani berstatus <strong><em>net consumer</em></strong> (membeli beras lebih banyak daripada yang dijual).',
+          '<strong>Harga Minimum (<em>Floor Price</em>):</strong> Ditetapkan <strong>di atas harga keseimbangan (P<sub>m</sub> &gt; P<sub>e</sub>)</strong> untuk melindungi <strong>produsen (petani/pekerja)</strong> saat <strong>panen raya</strong> (pasokan melimpah). Contoh di Indonesia: <strong>HPP Gabah Kering Panen (GKP) Rp6.500/kg</strong> (berlaku <em>any quality</em> tanpa rafaksi sejak Kepbadan 14/2025), Jagung pipilan kering Rp5.500/kg, Gula petani tebu Rp14.500/kg, dan <strong>Upah Minimum (UMP 2026)</strong>.',
+          '<strong>Harga Maksimum (<em>Ceiling Price</em>):</strong> Ditetapkan <strong>di bawah harga keseimbangan (P<sub>mak</sub> &lt; P<sub>e</sub>)</strong> untuk melindungi <strong>konsumen</strong> saat <strong>paceklik</strong> (pasokan turun). Contoh di Indonesia: <strong>HET beras</strong> (Zona 1: medium Rp13.500/kg, premium Rp14.900/kg; Zona 2: Rp14.000 &amp; Rp15.400; Zona 3: Rp15.500 &amp; Rp15.800), Minyakita Rp15.700/L, Pupuk urea bersubsidi Rp1.800/kg, LPG 3 kg (±Rp16.000–19.000), obat.',
+          '<strong>Upaya &amp; Kelembagaan Pangan RI:</strong> <strong>Badan Pangan Nasional (Bapanas)</strong> mengoordinasikan kebijakan; <strong>Perum Bulog &amp; CBP</strong> menyerap gabah &amp; menyimpan cadangan beras; <strong>SPHP &amp; pangan murah</strong> melakukan operasi pasar; <strong>Bantuan pangan</strong> bagi keluarga berpendapatan rendah; <strong>Satgas Pangan</strong> mengawasi distribusi &amp; penimbunan.',
+          '<strong>Kasus Pasar TK (Penetapan UMP):</strong> UMP (W<sub>m</sub> &gt; W<sub>e</sub>) menimbulkan <em>excess supply labour</em> (L<sub>s</sub> − L<sub>d</sub>). Bedanya dengan beras: <strong>tidak ada "Bulog" yang menyerap kelebihan tenaga kerja</strong>, sehingga pekerja yang tidak terserap lari ke <strong>sektor informal</strong>.'
+        ],
+        rumus: [
+          {
+            label: 'Keseimbangan Pasar',
+            eq: 'P_d = P_s  atau  Q_d = Q_s  →  diperoleh (P_e, Q_e)',
+            desc: 'Titik keseimbangan pasar sebelum intervensi harga pemerintah.'
+          },
+          {
+            label: 'Harga Minimum (Floor Price: P_m > P_e)',
+            eq: 'Excess supply = Q_s − Q_d   (pada harga P = P_m)\nBiaya pembelian pemerintah (Bulog) = P_m × (Q_s − Q_d)',
+            desc: 'Q_s > Q_d. Pemerintah wajib membeli kelebihan pasokan sebesar (Q_s − Q_d) untuk dijadikan stok CBP.'
+          },
+          {
+            label: 'Harga Maksimum (Ceiling Price: P_mak < P_e)',
+            eq: 'Excess demand = Q_d − Q_s   (pada harga P = P_mak)\nVolume operasi pasar (SPHP) = Q_d − Q_s',
+            desc: 'Q_d > Q_s. Pemerintah harus menjual/menggelontorkan stok sebesar (Q_d − Q_s).'
+          },
+          {
+            label: 'Harga Pasar Gelap (P_g) jika Operasi Pasar Gagal',
+            eq: 'Substitusikan Q_s (pada P_mak) ke dalam fungsi permintaan P_d(Q) → diperoleh P_g',
+            desc: 'Syarat berlaku: P_g > P_e > P_mak. Konsumen rela membayar harga gelap P_g untuk mendapatkan kuantitas langka Q_s.'
+          },
+          {
+            label: 'Persentase di Atas HET & Pangsa Andil Inflasi',
+            eq: '% di atas HET = (Harga pasar − HET) ÷ HET × 100%\nPangsa andil (%) = (Andil komponen ÷ Total inflasi) × 100%',
+            desc: 'Contoh: andil volatile food 0,24 poin dari inflasi 0,30% = (0,24 ÷ 0,30) × 100% = 80%.'
+          }
+        ],
+        logika: [
+          '<strong>Jika terjadi panen raya</strong> → penawaran (S) bergeser ke kanan → harga keseimbangan jatuh (P<sub>0</sub> → P<sub>e</sub>) → penerimaan petani turun → pemerintah tetapkan <strong>harga minimum (P<sub>m</sub> &gt; P<sub>e</sub>)</strong> → Q<sub>s</sub> &gt; Q<sub>d</sub> (<em>excess supply</em>) → <strong>Bulog harus membeli Q<sub>s</sub> − Q<sub>d</sub></strong>.',
+          '<strong>Jika terjadi paceklik / El Niño</strong> → penawaran (S) bergeser ke kiri → harga keseimbangan melonjak (P<sub>0</sub> → P<sub>e</sub>) → daya beli konsumen turun → pemerintah tetapkan <strong>harga maksimum (P<sub>mak</sub> &lt; P<sub>e</sub>)</strong> → Q<sub>d</sub> &gt; Q<sub>s</sub> (<em>excess demand</em>) → <strong>pemerintah harus menjual (operasi pasar/SPHP) sebesar Q<sub>d</sub> − Q<sub>s</sub></strong>.',
+          '<strong>Jika harga maksimum ditetapkan tetapi pemerintah gagal operasi pasar</strong> → pasokan tetap rendah di Q<sub>s</sub> → konsumen bersedia membayar lebih mahal → <strong>muncul pasar gelap (P<sub>g</sub> &gt; P<sub>e</sub>)</strong> dan memicu keresahan sosial.',
+          '<strong>Jika harga pasar di lapangan sudah di atas HPP</strong> (mis. GKP Rp7.000 vs HPP Rp6.500) → HPP hanya berfungsi sebagai <strong>jaring pengaman</strong>.'
+        ],
+        kecoh: [
+          '<strong>Harga Minimum di Bawah Keseimbangan:</strong> Pernyataan "Harga minimum yang ditetapkan di bawah harga keseimbangan akan menimbulkan <em>excess supply</em>" adalah <strong>SALAH</strong>. <em>Excess supply</em> hanya terjadi jika harga minimum ditetapkan <strong>DI ATAS</strong> harga keseimbangan (P<sub>m</sub> &gt; P<sub>e</sub>).',
+          '<strong>Membeli vs Menjual:</strong> Pada kebijakan <strong>harga minimum (HPP)</strong>, pemerintah <strong>membeli</strong> kelebihan pasokan (Q<sub>s</sub> − Q<sub>d</sub>). Pada kebijakan <strong>harga maksimum (HET)</strong>, pemerintah <strong>menjual</strong> / operasi pasar (Q<sub>d</sub> − Q<sub>s</sub>).',
+          '<strong>Cara Menghitung Harga Pasar Gelap (P<sub>g</sub>):</strong> Mahasiswa sering keliru memasukkan Q<sub>e</sub> atau Q<sub>d</sub> ke fungsi permintaan. Yang benar adalah memasukkan <strong>Q<sub>s</sub></strong> (jumlah barang yang tersedia di pasar pada P<sub>mak</sub>) ke dalam <strong>fungsi permintaan</strong>!',
+          '<strong>Efektivitas HET:</strong> Jika rata-rata harga beras premium nasional (Rp16.528/kg) lebih tinggi daripada HET di semua zona (Rp14.900–Rp15.800/kg), itu menunjukkan HET <strong>belum efektif menahan harga</strong> di pasar.'
+        ]
+      },
+      {
+        id: 'bab13',
+        tabLabel: 'Bab 13',
+        number: 'Bab 13',
+        title: 'Kebijakan Fiskal',
+        subtitle: 'APBN & Defisit · Multiplier Belanja & Pajak · Crowding-Out · Stabilisator Otomatis & Lag',
+        konsep: [
+          '<strong>Kebijakan Fiskal:</strong> Kebijakan pemerintah (<strong>Kemenkeu</strong>, diputuskan lewat <strong>APBN</strong> yang disahkan UU tiap tahun oleh <strong>DPR</strong>) mengatur <strong>belanja negara (G)</strong>, <strong>pajak (T)</strong>, dan <strong>transfer payment (Tr)</strong> untuk menggeser kurva AD.',
+          '<strong>Senjang Resesi &amp; Arah Kebijakan:</strong> Saat resesi, PDB riil turun dari Y<sub>f</sub> ke Y<sub>a</sub> (selisih Y<sub>f</sub> − Y<sub>a</sub> = <strong>senjang resesi</strong>). <strong>Fiskal ekspansif</strong> (G↑ dan/atau T↓) menggeser AD ke kanan (contoh 2026: bantuan beras 10 kg, PPh 21 DTP gaji ≤ Rp10 juta). <strong>Fiskal kontraktif</strong> (G↓ dan/atau T↑) menggeser AD ke kiri (contoh 2025: penghematan belanja K/L Inpres 1/2025).',
+          '<strong>APBN &amp; Batas Hukum (UU 17/2003):</strong> Defisit (belanja &gt; pendapatan) ditutup dengan utang (SBN). Batas maksimal: <strong>defisit ≤ 3% PDB</strong> (pernah dilonggarkan sementara saat pandemi 2020 menjadi 6,14%) dan <strong>rasio utang ≤ 60% PDB</strong> (posisi utang RI 2025: 40,5% PDB; bunga utang Rp514 T ≈ 15% belanja).',
+          '<strong>Efek Multiplier &amp; MPC:</strong> Tambahan belanja pemerintah (ΔG) menyebabkan kenaikan PDB (ΔY) lebih besar karena belanja berputar berkali-kali lewat konsumsi rumah tangga. <strong>MPC</strong> = porsi tambahan <em>disposable income</em> yang dibelanjakan; <strong>MPS</strong> = porsi yang ditabung.',
+          '<strong>Efek <em>Crowding-Out</em>:</strong> Kenaikan G mendorong Y naik → kebutuhan uang naik (dan/atau pemerintah jual SBN ikut berebut dana) → <strong>suku bunga (r) naik</strong> → <strong>investasi swasta (I) turun</strong> → AD terdorong balik sebagian ke kiri sehingga kenaikan akhir Y <strong>lebih kecil</strong>.',
+          '<strong>Perubahan Pajak Temporer vs Permanen (Hipotesis Pendapatan Permanen Friedman):</strong> Potongan pajak <strong>temporer</strong> dianggap tambahan pendapatan sesaat sehingga sebagian besar ditabung (ΔC kecil); potongan pajak <strong>permanen</strong> menaikkan pendapatan jangka panjang sehingga rumah tangga berani belanja (ΔC besar, AD geser lebih jauh).',
+          '<strong>Fiskal ke Sisi Penawaran (AS):</strong> (1) <strong>Jalur pajak:</strong> pajak turun → orang lebih terdorong bekerja, menabung, &amp; berinvestasi → AS geser ke kanan; (2) <strong>Jalur belanja produktif:</strong> jalan, irigasi, pendidikan, gizi → produktivitas↑ → AS geser ke kanan (butuh waktu).',
+          '<strong>Stabilisator Otomatis vs Kebijakan Diskresioner:</strong> <strong>Stabilisator otomatis</strong> bekerja sendiri tanpa keputusan baru (PPh progresif, JKP 60% upah 6 bulan, bansos berbasis kriteria). <strong>Kebijakan diskresioner</strong> butuh keputusan pemerintah &amp; DPR (paket stimulus baru, insentif pajak DTP baru, penghematan belanja).',
+          '<strong>Kelemahan Kebijakan Fiskal:</strong> (1) <strong>3 Jeda waktu:</strong> <em>Recognition lag</em> (butuh waktu sadari ekonomi lemah, data PDB tiap 3 bulan), <em>Decision lag</em> (harus dibahas &amp; disetujui DPR), <em>Impact lag</em> (proyek/penyaluran butuh waktu terasa di AD); (2) <strong>Salah waktu</strong> (stimulus terasa saat ekonomi sudah pulih → inflasi); (3) <strong>Ruang fiskal terbatas</strong> (batas defisit 3% &amp; bunga utang); (4) <strong>Dampak tidak pasti</strong> (multiplier vs crowding-out).'
+        ],
+        rumus: [
+          {
+            label: 'Senjang Resesi & Defisit APBN',
+            eq: 'Senjang resesi = Y_f − Y_a\nDefisit APBN = Belanja Negara − Pendapatan Negara',
+            desc: 'Y_f = output potensial (full employment); Y_a = output aktual saat resesi.'
+          },
+          {
+            label: 'Fungsi Konsumsi & Pendapatan Disposable',
+            eq: 'Y_d = Y − T\nC = C₀ + MPC × Y_d',
+            desc: 'Y_d = pendapatan setelah pajak; C₀ = konsumsi dasar saat Y_d = 0.'
+          },
+          {
+            label: 'MPC & MPS',
+            eq: 'MPC = ΔC ÷ ΔY_d     MPS = ΔS ÷ ΔY_d     MPC + MPS = 1',
+            desc: 'Nilai 0 < MPC < 1. Semakin besar MPC, semakin besar efek putaran belanja.'
+          },
+          {
+            label: 'Multiplier Belanja Pemerintah',
+            eq: 'Multiplier belanja = 1 ÷ (1 − MPC) = 1 ÷ MPS\nΔY = [1 ÷ (1 − MPC)] × ΔG',
+            desc: 'Asumsi: I dan NX tetap (mengabaikan crowding-out). Hafalan: MPC 0,5 → 2×; MPC 0,75 → 4×; MPC 0,80 → 5×; MPC 0,90 → 10×.'
+          }
+        ],
+        logika: [
+          '<strong>Jika MPC semakin besar</strong> → putaran belanja makin panjang (1 − MPC makin kecil) → <strong>multiplier semakin besar</strong> → kenaikan PDB (ΔY) akibat tambahan belanja (ΔG) makin besar.',
+          '<strong>Jika kenaikan G memicu <em>crowding-out</em></strong> → G↑ → Y↑ → kebutuhan uang/dana naik → <strong>r↑ → I↓</strong> → AD bergeser balik sebagian ke kiri → kenaikan Y akhir <strong>lebih kecil</strong> daripada perhitungan multiplier murni.',
+          '<strong>Jika pemerintah menyalurkan bansos/BLT atau memotong pajak (T↓)</strong> → pendapatan bersih RT (Y<sub>d</sub>) naik → <strong>konsumsi (C) naik</strong> → AD bergeser ke kanan → Y naik dan pengangguran turun.',
+          '<strong>Jika pemerintah membangun infrastruktur fisik (jalan, irigasi)</strong> → jangka pendek menaikkan G (AD geser ke kanan: Y↑, pengangguran↓, P↑); jangka panjang menaikkan produktivitas (AS geser ke kanan).',
+          '<strong>Jika defisit anggaran ditutup dengan mencetak uang</strong> → jumlah uang beredar melonjak → AD terdorong tajam ke kanan → <strong>menyebabkan inflasi</strong>.'
+        ],
+        kecoh: [
+          '<strong>BLT &amp; Bansos Masuk Komponen C, BUKAN G!</strong> Bantuan langsung tunai (BLT)/bansos saat pandemi menaikkan PDB melalui komponen <strong>konsumsi rumah tangga (C)</strong>, bukan G (karena merupakan <em>transfer payment</em>, bukan belanja pemerintah atas barang/jasa).',
+          '<strong>Multiplier Belanja (G) &gt; Potongan Pajak (T) / Transfer:</strong> Tambahan belanja G langsung berdampak lebih besar pada AD daripada potongan pajak atau transfer bernilai sama, karena transfer &amp; potongan pajak bekerja lewat konsumsi (sebagian ditabung di putaran pertama).',
+          '<strong>Saluran Pajak ke Kurva AD:</strong> Perubahan pajak memengaruhi kurva AD secara tidak langsung melalui <strong>konsumsi (C)</strong> (kecuali insentif khusus investasi properti seperti PPN DP rumah).',
+          '<strong>Stabilisator Otomatis vs Diskresioner:</strong> PPh progresif dan JKP bekerja otomatis tanpa rapat DPR baru; sebaliknya, paket bansos tambahan atau insentif PPh DTP adalah diskresioner.',
+          '<strong>Kelemahan Jeda Keputusan Fiskal:</strong> Berbeda dari moneter yang cepat lewat RDG BI, <em>decision lag</em> kebijakan fiskal <strong>lama</strong> karena harus dibahas dan disahkan DPR.'
+        ]
+      },
+      {
+        id: 'bab14',
+        tabLabel: 'Bab 14',
+        number: 'Bab 14',
+        title: 'Kebijakan Moneter',
+        subtitle: 'Preferensi Likuiditas · Keseimbangan Pasar Uang · Instrumen & Transmisi BI · Jeda Waktu',
+        konsep: [
+          '<strong>Kebijakan Moneter:</strong> Langkah bank sentral (<strong>Bank Indonesia</strong>, lembaga <strong>independen</strong> di luar pemerintah sesuai UU 4/2023 P2SK, diputuskan dalam <strong>RDG BI</strong> tiap bulan/minggu) mengatur <strong>suku bunga (BI-Rate)</strong> dan <strong>jumlah uang beredar (MS)</strong> untuk menjaga <strong>inflasi</strong> (sasaran 2026: 2,5 ± 1%) dan <strong>nilai tukar rupiah</strong>.',
+          '<strong>Teori Preferensi Likuiditas (Keynes):</strong> Masyarakat memilih antara memegang <strong>uang tunai/giro</strong> (likuid, tidak berbunga) atau <strong>obligasi/deposito</strong> (berbunga, kurang likuid). <strong>3 Motif Memegang Uang:</strong> (1) <strong>Transaksi</strong> (belanja sehari-hari; naik bila Y &amp; P naik), (2) <strong>Berjaga-jaga</strong> (dana darurat), (3) <strong>Spekulasi</strong> (menunggu peluang; turun bila r naik).',
+          '<strong>Keseimbangan Pasar Uang:</strong> <strong>Penawaran uang (MS)</strong> ditetapkan BI sehingga kurvanya <strong>tegak lurus / vertikal</strong> (tidak bergantung pada r). <strong>Permintaan uang (MD)</strong> miring ke bawah terhadap r. Perpotongan MS = MD menentukan suku bunga keseimbangan (r*).',
+          '<strong>Ukuran Uang Beredar:</strong> <strong>M1 (uang sempit)</strong> = uang kartal + giro + tabungan rupiah yang bisa ditarik kapan saja. <strong>M2 (uang luas)</strong> = M1 + uang kuasi (deposito, valas) + surat berharga (Sep 2026: Rp10.588 T, tumbuh 8,3% yoy).',
+          '<strong>4 Instrumen Kebijakan Moneter BI:</strong> (1) <strong>BI-Rate</strong> (sinyal arah suku bunga, Nov 2026: 6,00%), (2) <strong>Operasi Pasar Terbuka / OPT</strong> (jual/beli <strong>SRBI</strong> &amp; SBN untuk atur likuiditas), (3) <strong>Standing Facilities</strong> (bank simpan di BI = <strong>DF</strong> 5,25%; bank pinjam di BI = <strong>LF</strong> 6,75%), (4) <strong>Intervensi valas</strong> (BI jual/beli dolar AS di pasar).',
+          '<strong>Mekanisme Transmisi Moneter:</strong> Bekerja lewat 4 jalur (<strong>suku bunga, kredit, nilai tukar, ekspektasi</strong>) ke AD, output (Y), dan inflasi. Dampaknya <strong>tidak seketika</strong> (butuh beberapa kuartal).',
+          '<strong>Moneter Ekspansif vs Kontraktif:</strong> <strong>Ekspansif (longgar)</strong> dipakai saat resesi/pengangguran tinggi (BI-Rate↓, MS↑ → r↓ → I &amp; C↑ → AD ke kanan → Y↑, pengangguran↓, P↑; contoh 2020–2021: BI-Rate turun ke 3,50% + injeksi Rp614,8 T). <strong>Kontraktif (ketat)</strong> dipakai saat inflasi tinggi/rupiah tertekan (BI-Rate↑, MS↓ → r↑ → I &amp; C↓ → AD ke kiri → P↓, Y↓; contoh Mei–Nov 2026: BI-Rate naik +125 bps dari 4,75% ke 6,00%).',
+          '<strong>Debat Stabilisasi Aktif &amp; 3 Jeda Waktu:</strong> (1) <em>Recognition lag</em> (data PDB keluar tiap 3 bulan), (2) <em>Decision lag</em> (<strong>relatif cepat</strong>: RDG tiap bulan/minggu), (3) <em>Impact lag</em> (<strong>lama: ±6 bulan atau lebih</strong> karena rencana investasi terlanjur dibuat). <strong>Pro aktif:</strong> cegah resesi lebih dalam &amp; BI cepat bertindak. <strong>Kontra aktif:</strong> dampak datang saat kondisi berubah sehingga bisa memperparah fluktuasi; lebih baik fokus inflasi &amp; pertumbuhan jangka panjang.'
+        ],
+        rumus: [
+          {
+            label: 'Fungsi Permintaan Uang (Keynes)',
+            eq: 'MD = f( Y⁺ , P⁺ , r⁻ )',
+            desc: 'Y naik → MD naik (+); P naik → MD naik (+); r naik → biaya memegang uang naik → MD turun (−).'
+          },
+          {
+            label: 'Definisi Uang Beredar (M1 & M2)',
+            eq: 'M1 = Uang kartal + Giro + Tabungan rupiah yang bisa ditarik kapan saja\nM2 = M1 + Uang kuasi (deposito, valas) + Surat berharga',
+            desc: 'Satuan: mata uang (Rp triliun). M2 lebih luas daripada M1.'
+          },
+          {
+            label: 'Rantai Transmisi Efek Suku Bunga (Pergerakan Sepanjang AD)',
+            eq: 'P↓ (di sektor riil) → MD↓ (MD₁ ke MD₂) → r↓ (r₁ ke r₂) → I↑ → Y↑',
+            desc: 'Menjelaskan mengapa kurva AD miring ke bawah (interest-rate effect).'
+          },
+          {
+            label: 'Rantai Transmisi Kebijakan Ekspansif vs Kontraktif (Menggeser AD)',
+            eq: 'Ekspansif : MS↑ (BI-Rate↓) → r↓ → I & C↑ (dan rupiah melemah → NX↑) → AD kanan → Y↑, P↑\nKontraktif: MS↓ (BI-Rate↑) → r↑ → bunga kredit↑, kredit/I/C↓ & rupiah menguat → AD kiri → P↓, Y↓',
+            desc: 'Trade-off: ekspansif menolong output tapi berisiko inflasi; kontraktif menekan inflasi & jaga rupiah tapi memperlambat pertumbuhan.'
+          }
+        ],
+        logika: [
+          '<strong>Jika suku bunga pasar di atas keseimbangan (r &gt; r*)</strong> → terjadi kelebihan penawaran uang (orang memegang uang lebih banyak dari yang diinginkan) → orang membeli obligasi berbunga → <strong>suku bunga (r) turun kembali ke r*</strong>.',
+          '<strong>Jika tingkat harga (P) naik di sektor riil (Y &amp; MS tetap)</strong> → kebutuhan uang transaksi naik (MD geser kanan) → suku bunga (r) naik → investasi (I) turun → Y turun.',
+          '<strong>Jika BI menaikkan BI-Rate</strong> → imbal hasil aset rupiah lebih menarik → modal asing masuk → <strong>rupiah menguat/stabil</strong> → harga barang impor &amp; inflasi terkendali, namun bunga kredit naik sehingga investasi &amp; konsumsi melambat.',
+          '<strong>Jika tingkat suku bunga (r) naik</strong> → <em>opportunity cost</em> memegang uang tunai naik → <strong>permintaan uang (MD) turun</strong>.',
+          '<strong>Jika terjadi resesi (mis. pandemi COVID-19)</strong> → BI melakukan kebijakan moneter ekspansif (menurunkan suku bunga &amp; menambah penawaran uang) → r↓ → I↑ → AD geser ke kanan → output pulih.'
+        ],
+        kecoh: [
+          '<strong>Apakah Penawaran Uang (MS) Dipengaruhi Suku Bunga?</strong> <strong>SALAH!</strong> Penawaran uang (MS) ditentukan sepenuhnya oleh Bank Sentral (BI) sehingga kurvanya <strong>tegak lurus (vertikal)</strong> dan tidak dipengaruhi suku bunga. Yang dipengaruhi suku bunga adalah <strong>permintaan uang (MD)</strong>.',
+          '<strong>Kenaikan Suku Bunga Menurunkan MD, Bukan Menaikkan:</strong> Pernyataan "Peningkatan suku bunga akan meningkatkan permintaan uang" adalah <strong>SALAH</strong>. Suku bunga adalah biaya memegang uang; jika r naik, orang lebih suka deposito/obligasi sehingga MD turun.',
+          '<strong>Faktor Penentu Money Demand Menurut Keynes:</strong> Dipengaruhi oleh <strong>pendapatan (Y) dan tingkat suku bunga (r)</strong> (jangan pilih opsi yang hanya menyebut salah satu).',
+          '<strong>Pengecoh Slope Negatif AD:</strong> Hanya ada 3 efek (kekayaan, suku bunga, nilai tukar). Opsi "efek harga: ketika harga naik maka penjualan akan meningkat" adalah <strong>SALAH</strong>.',
+          '<strong>Kecepatan Jeda Moneter:</strong> Moneter unggul di <strong><em>decision lag</em> yang cepat</strong> (RDG bulanan/mingguan), tetapi tetap punya <strong><em>impact lag</em> yang lama</strong> (±6 bulan / beberapa kuartal).'
+        ]
+      }
+    ];
+
+    const MASTER_TABLE_ROWS = [
+      {
+        bab: 'Bab 8',
+        topik: 'Pertumbuhan Ekonomi',
+        konsep: 'Ukuran kenaikan output riil (PDB ADHK 2010). GDP = wilayah; GNP = WNI. KKP keluar = tumbuh.',
+        rumus: 'Pertumbuhan = (PDB riil_t − PDB riil_{t−1}) ÷ PDB riil_{t−1} × 100% | Deflator = (Nom ÷ Riil) × 100 | Gap = Potensial − Aktual | Y = C + I + G + NX = W + R + I + P',
+        hubungan: 'Nom naik = deflator → riil tetap; Gap (+) → lesu; Gap (−) → overheating; Impor > ekspor → NX negatif.',
+        kecoh: 'q-to-q musiman ≠ resesi y-on-y; barang bekas & masak sendiri tidak dihitung; PDB/kapita ≠ pemerataan.'
+      },
+      {
+        bab: 'Bab 9',
+        topik: 'Inflasi',
+        konsep: 'Kenaikan harga umum & terus-menerus. IHK (2022=100; 847 komoditas). Inti + Bergejolak + Diatur pemerintah.',
+        rumus: 'IHK = (Paket_t ÷ Paket dasar) × 100 | Inflasi = (IHK_t − IHK_{t−1}) ÷ IHK_{t−1} × 100% | Nilai_t = Nilai_T × (IHK_t ÷ IHK_T) | Bunga riil ≈ Bunga nom − Inflasi',
+        hubungan: 'Bunga nom < inflasi → bunga riil negatif (daya beli turun); bias substitusi/barang baru/kualitas → IHK lebihkan inflasi.',
+        kecoh: 'Disinflasi (melambat, masih +) ≠ Deflasi (<0%); deflasi m-to-m ≠ lebih murah dr thn lalu; impor masuk IHK bukan Deflator.'
+      },
+      {
+        bab: 'Bab 10',
+        topik: 'Pengangguran',
+        konsep: 'Pasar TK: S_L (RT), D_L (perusahaan). Bekerja ≥ 1 jam/mgg. Alami = Friksional + Struktural; Siklis = resesi.',
+        rumus: 'AK = Bekerja + Penganggur | TPT = (Penganggur ÷ AK) × 100% | TPAK = (AK ÷ Usia kerja 15+) × 100% | Struktural = L^S − L^D | UMP = Inflasi + (Pertumb. × α)',
+        hubungan: 'W₁ > Wₑ → L^S > L^D → struktural naik; Serikat → upah non-serikat turun; JKP → potensi naikkan friksional.',
+        kecoh: 'Penyebut TPT = AK (bukan usia kerja); setengah pengangguran (20 jam/mgg) = bekerja; putus asa dihitung BPS, tidak di AS.'
+      },
+      {
+        bab: 'Bab 11',
+        topik: 'Model AD–AS',
+        konsep: 'Klasik (JP, fleksibel, netralitas uang) vs AD–AS (J.Pendek, sticky). AD negatif (3 efek); SRAS (+); LRAS vertikal.',
+        rumus: 'Y^d = C + I + G + NX | Keseimbangan J.Pendek: AD = SRAS | J.Panjang: Y = Y_N & P^E = P',
+        hubungan: 'AD geser → P & Y searah; SRAS kiri → stagflasi (P↑, Y↓); akomodasi AD pulihkan Y_N tapi P permanen lebih tinggi.',
+        kecoh: 'P berubah = gerak sepanjang AD (bukan geser); P^E & cost shock hanya geser SRAS; jangka panjang uang hanya naikkan P.'
+      },
+      {
+        bab: 'Bab 12',
+        topik: 'Stabilisasi Harga',
+        konsep: 'Floor price (HPP Rp6.500/kg, UMP) lindungi produsen saat panen raya; Ceiling price (HET) lindungi konsumen saat paceklik.',
+        rumus: 'Floor (P_m > P_e): Excess supply = Q_s − Q_d; Biaya = P_m(Q_s − Q_d) | Ceiling (P_mak < P_e): Excess demand = Q_d − Q_s | Pasar gelap P_g: masuk Q_s ke P_d',
+        hubungan: 'Panen → HPP → Bulog beli surplus; Paceklik → HET → SPHP jual; gagal operasi pasar → pasar gelap (P_g > P_e).',
+        kecoh: 'Floor < P_e tidak picu excess supply; cari P_g wajib masukkan Q_s (bukan Q_d) ke fungsi permintaan; UMP tak punya Bulog.'
+      },
+      {
+        bab: 'Bab 13',
+        topik: 'Kebijakan Fiskal',
+        konsep: 'Kemenkeu/APBN (DPR): G, T, Tr. Batas UU 17/2003: defisit ≤ 3% PDB, utang ≤ 60% PDB. Stabilisator otomatis vs diskresioner.',
+        rumus: 'Senjang resesi = Y_f − Y_a | Y_d = Y − T | C = C₀ + MPC·Y_d | MPC + MPS = 1 | ΔY = [1 ÷ (1 − MPC)] × ΔG',
+        hubungan: 'MPC↑ → multiplier↑; Crowding-out: G↑ → r↑ → I↓ → Y naik lebih kecil; pajak permanen ΔC > temporer; cetak uang → inflasi.',
+        kecoh: 'BLT/Bansos masuk komponen C (bukan G); multiplier G > potongan T; decision lag fiskal lama karena butuh persetujuan DPR.'
+      },
+      {
+        bab: 'Bab 14',
+        topik: 'Kebijakan Moneter',
+        konsep: 'BI independen (RDG): BI-Rate, OPT (SRBI/SBN), DF/LF, valas. Keynes: motif transaksi, berjaga-jaga, spekulasi.',
+        rumus: 'MD = f(Y⁺, P⁺, r⁻) | M1 = Kartal + Giro + Tabungan likuid | M2 = M1 + Kuasi + Surat berharga | Transmisi: MS↑ → r↓ → I,C↑ → AD kanan',
+        hubungan: 'r > r* → beli obligasi → r turun; P↑ → MD↑ → r↑ → I↓; BI-Rate↑ → modal masuk, kurs menguat, inflasi↓, kredit melambat.',
+        kecoh: 'MS vertikal ditetapkan BI (tidak dipengaruhi r); r↑ menurunkan MD (bukan menaikkan); decision lag cepat, impact lag ±6 bln+.'
+      }
+    ];
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let activeTab = 'bab8'; // 'bab8'..'bab14' or 'master'
+    let searchQuery = '';
+    let recallMode = false;
+
+    const CARD_META = [
+      { key: 'konsep', num: '01', title: 'Konsep & Istilah Kunci', blurrable: false },
+      { key: 'rumus', num: '02', title: 'Rumus & Cara Hitung Cepat', blurrable: true },
+      { key: 'logika', num: '03', title: 'Logika Hubungan Variabel (Benar/Salah & Kasus)', blurrable: true },
+      { key: 'kecoh', num: '04', title: 'Titik Rawan Kecoh (Jebakan Ujian)', blurrable: false }
+    ];
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightPlainText(text, query) {
+      if (!query) return text;
+      const safe = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${safe})`, 'gi');
+      // Avoid breaking HTML tags inside strings by only replacing text outside <...>
+      return text.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, txt) => {
+        if (tag) return tag;
+        return txt.replace(regex, '<mark class="search-hl">$1</mark>');
+      });
+    }
+
+    function toggleRecallMode() {
+      recallMode = !recallMode;
+      document.body.classList.toggle('recall-active', recallMode);
+      const btn = document.getElementById('recallToggleBtn');
+      const label = document.getElementById('recallBtnLabel');
+      const banner = document.getElementById('recallBannerStatus');
+      btn.setAttribute('aria-pressed', String(recallMode));
+
+      if (recallMode) {
+        label.textContent = 'Mode Hafalan: ON';
+        btn.classList.remove('bg-slate-800', 'text-slate-100', 'border-slate-700');
+        btn.classList.add('bg-amber-500/20', 'text-amber-300', 'border-amber-400/60');
+        banner.classList.remove('hidden');
+      } else {
+        label.textContent = 'Mode Hafalan: OFF';
+        btn.classList.add('bg-slate-800', 'text-slate-100', 'border-slate-700');
+        btn.classList.remove('bg-amber-500/20', 'text-amber-300', 'border-amber-400/60');
+        banner.classList.add('hidden');
+        document.querySelectorAll('.recall-target.revealed').forEach(el => el.classList.remove('revealed'));
+      }
+    }
+
+    function toggleReveal(el) {
+      if (!recallMode) return;
+      el.classList.toggle('revealed');
+    }
+
+    function setActiveTab(tabId) {
+      activeTab = tabId;
+      if (searchQuery.trim() !== '') {
+        searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('clearSearchBtn').classList.add('hidden');
+      }
+      renderTabs();
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderTabs();
+      renderContent();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderTabs();
+      renderContent();
+      input.focus();
+    }
+
+    function renderTabs() {
+      const tabBar = document.getElementById('tabBar');
+      const isSearching = searchQuery.trim().length > 0;
+      const tabs = [
+        ...CHAPTERS.map(ch => ({ id: ch.id, label: ch.tabLabel })),
+        { id: 'master', label: 'Master Tabel Rumus' }
+      ];
+
+      tabBar.innerHTML = tabs.map(t => {
+        const isActive = !isSearching && activeTab === t.id;
+        const baseCls = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[38px] flex items-center';
+        const stateCls = isActive
+          ? 'bg-slate-900 text-white'
+          : (t.id === 'master'
+              ? 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100');
+        return `<button type="button" onclick="setActiveTab('${t.id}')" class="${baseCls} ${stateCls}">${t.label}</button>`;
+      }).join('');
+    }
+
+    function renderCardHtml(chapter, meta, query = '') {
+      const isBlurrable = meta.blurrable;
+      const blurAttrs = isBlurrable
+        ? `onclick="toggleReveal(this)" title="Klik untuk buka/tutup hafalan"`
+        : '';
+      const recallClass = isBlurrable ? 'recall-target' : '';
+
+      let bodyHtml = '';
+      if (meta.key === 'rumus') {
+        bodyHtml = `<div class="space-y-3">` + chapter.rumus.map(item => `
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
+            <div class="text-xs font-bold text-slate-700 mb-1.5">${highlightPlainText(item.label, query)}</div>
+            <pre class="formula-box text-xs sm:text-sm text-slate-900 bg-white border border-slate-200 rounded-md px-3 py-2.5 overflow-x-auto whitespace-pre-wrap leading-relaxed">${highlightPlainText(escapeHtml(item.eq), query)}</pre>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">${highlightPlainText(item.desc, query)}</p>
+          </div>
+        `).join('') + `</div>`;
+      } else {
+        const items = chapter[meta.key];
+        bodyHtml = `<ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">` + items.map(line => `
+          <li class="flex items-start gap-2.5">
+            <span class="mt-2 w-1.5 h-1.5 rounded-full ${meta.key === 'kecoh' ? 'bg-amber-600' : 'bg-slate-400'} shrink-0" aria-hidden="true"></span>
+            <span>${highlightPlainText(line, query)}</span>
+          </li>
+        `).join('') + `</ul>`;
+      }
+
+      const headerSub = query
+        ? `<div class="text-xs font-medium text-amber-700 mb-1">${chapter.number} · ${chapter.title}</div>`
+        : '';
+
+      const recallOverlayHint = isBlurrable
+        ? `
+          <div class="recall-hint absolute inset-x-4 bottom-4 top-14 rounded-lg bg-slate-900/5 border border-dashed border-amber-500/60 items-center justify-center p-4 text-center">
+            <span class="px-3.5 py-2 rounded-lg bg-slate-900 text-amber-300 text-xs font-semibold shadow-sm">
+              Mode Hafalan Aktif · Klik kotak ini untuk melihat isi
+            </span>
+          </div>
+        `
+        : '';
+
+      const revealedBadge = isBlurrable
+        ? `<span class="recall-revealed-hint items-center text-[11px] font-semibold text-amber-700">Terbuka (klik untuk buramkan lagi)</span>`
+        : '';
+
+      return `
+        <article class="card-item ${recallClass} bg-white border border-slate-200 rounded-xl p-5 sm:p-6 transition-colors" ${blurAttrs}>
+          ${headerSub}
+          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+              <span class="text-amber-600 font-mono mr-1.5 tabular-nums">${meta.num}.</span>${meta.title}
+            </h3>
+            ${revealedBadge}
+          </div>
+          <div class="recall-content">
+            ${bodyHtml}
+          </div>
+          ${recallOverlayHint}
+        </article>
+      `;
+    }
+
+    function renderMasterTable(rows, query = '') {
+      return `
+        <section class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="px-5 sm:px-6 py-5 border-b border-slate-200 bg-slate-50/70">
+            <div class="text-xs font-semibold text-amber-700 mb-1">Ringkasan Hafalan Cepat · Bab 8 s.d. Bab 14</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Master Tabel Rumus &amp; Hukum Ekonomi</h2>
+            <p class="mt-1 text-sm text-slate-600">Seluruh rumus, hubungan sebab-akibat, dan titik rawan kecoh dalam satu tampilan ringkas.</p>
+          </div>
+          <div class="master-table-wrap overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[820px]">
+              <thead>
+                <tr class="bg-slate-900 text-white text-xs font-semibold">
+                  <th class="py-3.5 px-4 w-28">Bab &amp; Topik</th>
+                  <th class="py-3.5 px-4 w-56">Konsep Inti</th>
+                  <th class="py-3.5 px-4 w-72">Rumus Wajib</th>
+                  <th class="py-3.5 px-4 w-60">Logika Hubungan</th>
+                  <th class="py-3.5 px-4 w-56">Titik Rawan Kecoh</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-xs sm:text-sm text-slate-700 align-top">
+                ${rows.map((r, idx) => `
+                  <tr class="${idx % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'} hover:bg-amber-50/30 transition-colors">
+                    <td class="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">
+                      <div class="text-amber-700 font-mono text-xs">${highlightPlainText(r.bab, query)}</div>
+                      <div class="mt-0.5">${highlightPlainText(r.topik, query)}</div>
+                    </td>
+                    <td class="py-3.5 px-4 leading-relaxed">${highlightPlainText(r.konsep, query)}</td>
+                    <td class="py-3.5 px-4 recall-target" onclick="toggleReveal(this)">
+                      <div class="recall-content formula-box text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-md p-2.5 leading-relaxed whitespace-pre-wrap">${highlightPlainText(escapeHtml(r.rumus), query)}</div>
+                      <div class="recall-hint items-center justify-center py-2 text-[11px] font-semibold text-amber-700">Klik untuk buka rumus</div>
+                    </td>
+                    <td class="py-3.5 px-4 recall-target leading-relaxed" onclick="toggleReveal(this)">
+                      <div class="recall-content">${highlightPlainText(r.hubungan, query)}</div>
+                      <div class="recall-hint items-center justify-center py-2 text-[11px] font-semibold text-amber-700">Klik untuk buka logika</div>
+                    </td>
+                    <td class="py-3.5 px-4 leading-relaxed text-slate-800">${highlightPlainText(r.kecoh, query)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContent() {
+      const container = document.getElementById('appContent');
+      const query = searchQuery.trim();
+
+      // Mode Pencarian Cepat across ALL chapters & Master Table
+      if (query.length > 0) {
+        const qLower = query.toLowerCase();
+        const matchingCards = [];
+
+        CHAPTERS.forEach(ch => {
+          CARD_META.forEach(meta => {
+            let textBlob = '';
+            if (meta.key === 'rumus') {
+              textBlob = ch.rumus.map(x => `${x.label} ${x.eq} ${x.desc}`).join(' ');
+            } else {
+              textBlob = ch[meta.key].join(' ');
+            }
+            const stripTags = textBlob.replace(/<[^>]*>/g, ' ').toLowerCase();
+            if (
+              stripTags.includes(qLower) ||
+              ch.title.toLowerCase().includes(qLower) ||
+              meta.title.toLowerCase().includes(qLower)
+            ) {
+              matchingCards.push({ chapter: ch, meta });
+            }
+          });
+        });
+
+        const matchingMasterRows = MASTER_TABLE_ROWS.filter(r =>
+          `${r.bab} ${r.topik} ${r.konsep} ${r.rumus} ${r.hubungan} ${r.kecoh}`.toLowerCase().includes(qLower)
+        );
+
+        if (matchingCards.length === 0 && matchingMasterRows.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white border border-slate-200 rounded-xl p-10 text-center">
+              <p class="text-base font-bold text-slate-900">Tidak ditemukan materi untuk "${escapeHtml(query)}"</p>
+              <p class="mt-1 text-sm text-slate-500">Coba kata kunci lain seperti: deflator, IHK, TPT, stagflasi, HPP, multiplier, crowding-out, atau BI-Rate.</p>
+              <button type="button" onclick="clearSearch()" class="mt-4 px-4 py-2 text-sm font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors">
+                Reset Pencarian
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        let html = `
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-bold text-slate-900">
+              Hasil Pencarian: <span class="text-amber-700">"${escapeHtml(query)}"</span>
+            </h2>
+            <span class="text-xs font-medium text-slate-500 tabular-nums">
+              ${matchingCards.length} kartu materi ditemukan${matchingMasterRows.length ? ` · ${matchingMasterRows.length} baris di Master Tabel` : ''}
+            </span>
+          </div>
+          <div class="grid grid-cols-1 gap-5">
+            ${matchingCards.map(item => renderCardHtml(item.chapter, item.meta, query)).join('')}
+          </div>
+        `;
+
+        if (matchingMasterRows.length > 0) {
+          html += `<div class="mt-8">${renderMasterTable(matchingMasterRows, query)}</div>`;
+        }
+
+        container.innerHTML = html;
+        return;
+      }
+
+      // Master Table Tab
+      if (activeTab === 'master') {
+        container.innerHTML = renderMasterTable(MASTER_TABLE_ROWS);
+        return;
+      }
+
+      // Single Chapter Tab View
+      const chapter = CHAPTERS.find(c => c.id === activeTab) || CHAPTERS[0];
+      const currentIndex = CHAPTERS.findIndex(c => c.id === chapter.id);
+      const prevChapter = currentIndex > 0 ? CHAPTERS[currentIndex - 1] : null;
+      const nextChapter = currentIndex < CHAPTERS.length - 1 ? CHAPTERS[currentIndex + 1] : null;
+
+      container.innerHTML = `
+        <section>
+          <!-- Chapter Header -->
+          <div class="mb-6 pb-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold text-amber-700 mb-1">${chapter.number} · Materi UAS Ekonomi</div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">${chapter.title}</h2>
+              <p class="mt-1 text-sm text-slate-600">${chapter.subtitle}</p>
+            </div>
+          </div>
+
+          <!-- 4 Structured Cards -->
+          <div class="grid grid-cols-1 gap-5">
+            ${CARD_META.map(meta => renderCardHtml(chapter, meta)).join('')}
+          </div>
+
+          <!-- Prev / Next Chapter Footer Navigation -->
+          <div class="no-print mt-8 pt-5 border-t border-slate-200 flex items-center justify-between gap-4">
+            ${prevChapter
+              ? `<button type="button" onclick="setActiveTab('${prevChapter.id}')" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap">← ${prevChapter.tabLabel}: ${prevChapter.title}</button>`
+              : `<span></span>`}
+            ${nextChapter
+              ? `<button type="button" onclick="setActiveTab('${nextChapter.id}')" class="px-4 py-2 text-sm font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap">${nextChapter.tabLabel}: ${nextChapter.title} →</button>`
+              : `<button type="button" onclick="setActiveTab('master')" class="px-4 py-2 text-sm font-semibold text-slate-950 bg-amber-500 rounded-lg hover:bg-amber-400 transition-colors whitespace-nowrap">Buka Master Tabel Rumus →</button>`}
+          </div>
+        </section>
+      `;
+    }
+
+    // Initialize
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>
